@@ -3,6 +3,7 @@ package com.sahayak.ai.engine
 import android.content.Context
 import android.util.Log
 import com.google.ai.edge.litertlm.Backend
+import com.google.ai.edge.litertlm.Contents
 import com.google.ai.edge.litertlm.Conversation
 import com.google.ai.edge.litertlm.ConversationConfig
 import com.google.ai.edge.litertlm.Engine
@@ -76,9 +77,9 @@ class LocalLlmEngine(private val context: Context) {
             unloadInternal()
 
             // Try GPU first, fall back to CPU automatically
-            val attempts = listOf(
-                Backend.GPU to "GPU",
-                Backend.CPU to "CPU"
+            val attempts = listOf<Pair<Backend, String>>(
+                Backend.GPU() to "GPU",
+                Backend.CPU() to "CPU"
             )
 
             var lastError: Throwable? = null
@@ -96,7 +97,7 @@ class LocalLlmEngine(private val context: Context) {
                     engine = candidate
                     conversation = candidate.createConversation(
                         ConversationConfig(
-                            systemInstruction = systemPrompt
+                            systemInstruction = Contents.of(systemPrompt)
                         )
                     )
                     loadedModelPath = modelFile.absolutePath
