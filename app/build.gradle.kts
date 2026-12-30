@@ -74,7 +74,7 @@ dependencies {
     ksp("androidx.room:room-compiler:$roomVersion")
 
     // On-device LLM runtime (LiteRT-LM Kotlin API)
-    implementation("com.google.ai.edge.litertlm:litertlm-android:0.20.0")
+    implementation("com.google.ai.edge.litertlm:litertlm-android:0.10.0")
 
     // WorkManager (wired in Stage 5)
     implementation("androidx.work:work-runtime-ktx:2.10.0")
